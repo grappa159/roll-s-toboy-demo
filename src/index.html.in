@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta name="description" content="{{description}} Роллы, вок и онигири. Меню, график и контакты.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="{{name}} — паназиатское кафе в Ставрополе">
+  <meta property="og:description" content="{{description}} Меню и условия заказа.">
+  <title>{{name}} — паназиатское кафе в Ставрополе</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/theme.css">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script type="module" src="./js/main.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="./" aria-label="{{name}}, главная">
+        <img src="./assets/mark.svg" alt="" width="34" height="34">
+        <span>ролл<br>с тобой</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        {{catalogNav}}
+        <a href="#ordering">Условия заказа</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="masthead-actions">
+        <button class="button button-outline cart-trigger" type="button" data-cart-open hidden>Корзина <span class="cart-count" data-count>0</span></button>
+        <details class="mobile-nav">
+          <summary class="button button-outline">Разделы</summary>
+          <nav aria-label="Мобильная навигация">
+            {{catalogNav}}
+            <a href="#ordering">Условия заказа</a>
+            <a href="#contacts">Контакты</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-label"><span>ROLL WITH YOU</span><span>{{city}}</span></p>
+        <h1 id="hero-title">Ролл<br>с тобой<span>.</span></h1>
+        <p class="hero-description">{{description}} Роллы, вок, онигири и поке.</p>
+        <div class="hero-actions">
+          {{heroMenu}}
+          {{heroMessage}}
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="./assets/hero.svg" alt="" width="760" height="780" fetchpriority="high">
+      </div>
+    </section>
+
+    <div class="service-bar">
+      <div class="shell service-grid">
+        <div class="service-status"><span class="status-dot" aria-hidden="true"></span><span data-opening>{{hours}}</span></div>
+        <a href="#ordering">{{services}}</a>
+        <a href="#contacts">{{address}}</a>
+      </div>
+    </div>
+
+    {{catalogSection}}
+
+    <section class="ordering" id="ordering" aria-labelledby="ordering-title">
+      <div class="shell section-pad order-layout">
+        <div>
+          <h2 id="ordering-title">Как заказать</h2>
+          <p>Соберите список блюд и откройте WhatsApp. Отправьте сообщение кафе, чтобы уточнить наличие, цены и детали заказа.</p>
+          {{orderMessage}}
+        </div>
+        <div class="order-options">
+          {{orderOptions}}
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts shell section-pad" id="contacts" aria-labelledby="contacts-title">
+      <div>
+        <h2 id="contacts-title">Контакты</h2>
+        <p>Ставрополь, ЖК «Квартал 17/77», 1-й этаж</p>
+        <address>{{address}}</address>
+        <div class="contact-actions">
+          <a class="button button-primary" href="{{map}}" target="_blank" rel="noopener noreferrer">Открыть в 2ГИС</a>
+          <a class="button button-outline" href="tel:{{phone}}">Позвонить</a>
+        </div>
+      </div>
+      <dl class="contact-details">
+        <div><dt>Часы работы</dt><dd>{{hours}}</dd></div>
+        <div><dt>Телефон кафе</dt><dd><a href="tel:{{phone}}">{{displayPhone}}</a></dd></div>
+        {{contactMessage}}
+      </dl>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="./"><img src="./assets/mark.svg" alt="" width="34" height="34"><span>ролл<br>с тобой</span></a>
+      <p>Неофициальный демонстрационный сайт</p>
+      <a href="{{map}}" target="_blank" rel="noopener noreferrer">Карточка кафе в 2ГИС</a>
+    </div>
+  </footer>
+
+  <nav class="mobile-actions" aria-label="Быстрые действия">
+    {{catalogNav}}
+    <button type="button" data-cart-open hidden>Корзина <span class="cart-count" data-count>0</span></button>
+    {{mobileMessage}}
+  </nav>
+
+  <dialog class="cart" id="cart" aria-labelledby="cart-title">
+    <div class="cart-header">
+      <h2 id="cart-title">Корзина</h2>
+      <form method="dialog"><button class="button button-outline close-button" aria-label="Закрыть корзину" autofocus>×</button></form>
+    </div>
+    <div class="cart-body">
+      <div data-cart-empty>
+        <p>Здесь появятся выбранные блюда.</p>
+        <form method="dialog"><button class="button button-outline" value="menu">Смотреть меню</button></form>
+      </div>
+      <ul class="cart-lines" data-cart-lines aria-label="Выбранные блюда"></ul>
+      <fieldset data-fulfillment hidden>
+        <legend>Как получить заказ</legend>
+        {{fulfillmentInputs}}
+      </fieldset>
+    </div>
+    <div class="cart-footer" data-cart-footer hidden>
+      <p data-cart-price></p>
+      {{cartMessage}}
+    </div>
+  </dialog>
+  <p class="visually-hidden" data-announcement role="status"></p>
+</body>
+</html>
