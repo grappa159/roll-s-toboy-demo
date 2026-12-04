@@ -74,7 +74,7 @@
       <div class="shell section-pad order-layout">
         <div>
           <h2 id="ordering-title">Как заказать</h2>
-          <p>Соберите список блюд и откройте WhatsApp. Отправьте сообщение кафе, чтобы уточнить наличие, цены и детали заказа.</p>
+          <p>{{orderIntro}}</p>
           {{orderMessage}}
         </div>
         <div class="order-options">

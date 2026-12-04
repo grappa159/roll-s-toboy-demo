@@ -15,13 +15,14 @@ const link = (href, label, className) =>
 
 const { modules } = venue;
 const canOrder = modules.catalog && modules.cart && modules.whatsapp;
+const contactMethod = modules.whatsapp ? 'по ссылке WhatsApp' : 'по телефону';
 const cardList = menu.map((item) => {
   const category = categories.find(({ id }) => id === item.category);
   const description = item.description || (item.ingredients?.length
     ? item.overview ? item.ingredients.join(', ') : `В составе ${item.ingredients.join(', ')}.` : '');
   const price = modules.prices && Number.isFinite(item.price)
     ? priceFormat.format(item.price)
-    : item.overview ? '' : 'Цена в WhatsApp';
+    : item.overview ? '' : modules.whatsapp ? 'Цена в WhatsApp' : 'Цену уточняйте у кафе';
   const inquiry = url(`Здравствуйте! Подскажите, пожалуйста, наличие и цены. Интересует: ${item.name.toLowerCase()}.`);
   const action = item.overview
     ? modules.whatsapp ? link(inquiry, 'Уточнить', 'button button-outline') : ''
@@ -73,7 +74,7 @@ const catalogSection = `<section class="catalog shell section-pad" id="menu" ari
       </label>
     </div>
   </div>
-  <noscript><p class="catalog-note">Для поиска и корзины включите JavaScript. Написать кафе можно по ссылке WhatsApp.</p></noscript>
+  <noscript><p class="catalog-note">Для поиска${canOrder ? ' и корзины' : ''} включите JavaScript. Связаться с кафе можно ${contactMethod}.</p></noscript>
   <p class="visually-hidden" data-results role="status"></p>
   <div class="menu-grid">${cardList}</div>
   <div class="no-results" data-no-results hidden><p>Блюда не найдены.</p><button class="button button-outline" data-reset type="button">Сбросить фильтры</button></div>
@@ -93,6 +94,9 @@ const values = {
   heroMenu: modules.catalog ? '<a class="button button-primary" href="#menu">Смотреть меню</a>' : '',
   heroMessage: modules.whatsapp ? link(generalMessage, 'Написать в WhatsApp', 'button button-outline') : '',
   catalogSection: modules.catalog ? catalogSection : '',
+  orderIntro: canOrder
+    ? 'Соберите список блюд и откройте WhatsApp. Отправьте сообщение кафе, чтобы уточнить наличие, цены и детали заказа.'
+    : `Уточните наличие, цены и детали заказа у кафе ${contactMethod}.`,
   orderMessage: modules.whatsapp ? link(generalMessage, 'Открыть WhatsApp', 'button button-light') : '',
   orderOptions: venue.fulfillment.map(({ id, name, description }) =>
     `<article class="order-option">

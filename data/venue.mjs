@@ -12,8 +12,8 @@ export const venue = {
     { days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], label: 'Ежедневно', open: '11:00', close: '22:00' },
   ],
   fulfillment: [
-    { id: 'delivery', name: 'Доставка', description: 'Район доставки, стоимость и время уточняйте у кафе в WhatsApp.' },
-    { id: 'pickup', name: 'Самовывоз', description: 'Забрать заказ можно на Российском проспекте, 13. Время готовности уточняйте в WhatsApp.' },
+    { id: 'delivery', name: 'Доставка', description: 'Район доставки, стоимость и время уточняйте у кафе.' },
+    { id: 'pickup', name: 'Самовывоз', description: 'Забрать заказ можно на Российском проспекте, 13. Время готовности уточняйте у кафе.' },
   ],
   modules: { catalog: true, cart: true, prices: false, openingStatus: true, whatsapp: true },
 };

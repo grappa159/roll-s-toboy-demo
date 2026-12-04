@@ -226,6 +226,7 @@ img { display: block; max-width: 100%; }
 .catalog-note { margin-bottom: 1rem; }
 .menu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .menu-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--card-paper); }
+:is(.menu-card a, .menu-card button, .no-results button) { scroll-margin-top: 125px; }
 .card-art { height: clamp(95px, 10vw, 144px); display: grid; place-items: center; overflow: hidden; }
 .card-art svg { width: 100%; height: 100%; min-height: 0; }
 .card-art-red { background-color: var(--red); color: var(--paper); }
@@ -362,6 +363,7 @@ img { display: block; max-width: 100%; }
   }
   .mobile-actions .mobile-message { background: var(--ink); color: var(--white); }
   .catalog-toolbar { top: 0; }
+  :is(.menu-card a, .menu-card button, .no-results button) { scroll-margin-top: 170px; }
 }
 
 @media (max-width: 640px) {
